@@ -11,7 +11,8 @@
   docker ps -a
   ```
 
-* Container run. The image is `hello-wold`:
+\# Container **Run**.
+* The image is `hello-wold`:
   ```
   docker run hello-wold
   ```
