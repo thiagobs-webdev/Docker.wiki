@@ -12,6 +12,7 @@
   ```
 
 \# Container **Run**.
+-
 * The image is `hello-wold`:
   ```
   docker run hello-wold
