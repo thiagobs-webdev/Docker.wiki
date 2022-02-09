@@ -19,6 +19,11 @@
   docker run nginx
   ```
 
+* `Naming` the Container:
+  ```
+  docker run --name mycontainername nginx
+  ```
+
 * Remove Container after finishing the process, `--rm`:
   ```
   docker run --rm nginx
@@ -47,4 +52,40 @@
 * Detaching local bash from Container process, `-d`:
   ```
   docker run -d -p 8080:80 nginx
+  ```
+
+* Joining `--name`, `-d` and `-p`:
+  ```
+  docker run --name nginx -d -p 8080:80 nginx
+  ```
+
+* Running commands inside container -- `nginx => name`, `ls => command`:
+  ```
+  docker exec nginx ls
+  ```
+
+* Running `bash` inside container:
+  ```
+  docker exec -it nginx bash
+  ```
+
+\# Container **Remove**
+-
+
+* By `name` or `ID`:
+  ```
+  docker rm nginx
+  ```
+
+* By `name` or `ID`, force:
+  ```
+  docker rm nginx -f
+  ```
+
+\# Container **Access**
+-
+
+* By `name` or `ID`:
+  ```
+  docker rm nginx
   ```
