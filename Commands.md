@@ -89,3 +89,15 @@
   ```
   docker rm nginx
   ```
+
+\# Bind mounts
+-
+
+* Volume (`-v`) in the local directory to `/usr/share/nignx/html` of container:
+  ```
+  docker run -d --name nginx -p 8080:80 nginx -v ~/LocalDirectory/Projects/Web/Apps:/usr/share/nignx/html nginx
+  ```
+> Or
+```
+  docker run -d --name nginx -p 8080:80 nginx --mount type=bind,source=~/LocalDirectory/Projects/Web/Apps,target=/usr/share/nignx/html nginx
+  ```
