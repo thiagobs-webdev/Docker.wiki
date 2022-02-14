@@ -93,11 +93,51 @@
 \# Bind mounts
 -
 
-* Volume (`-v`) in the local directory to `/usr/share/nignx/html` of container:
+* Volume `-v` in the local directory to `/usr/share/nignx/html` of container:
+
   ```
-  docker run -d --name nginx -p 8080:80 nginx -v ~/LocalDirectory/Projects/Web/Apps:/usr/share/nignx/html nginx
+  docker run -d --name nginx -p 8080:80 -v ~/LocalDirectory/Projects/Web/Apps:/usr/share/nignx/html nginx
   ```
-> Or
-```
-  docker run -d --name nginx -p 8080:80 nginx --mount type=bind,source=~/LocalDirectory/Projects/Web/Apps,target=/usr/share/nignx/html nginx
+
+  Or
+
+  ```
+  docker run -d --name nginx -p 8080:80 --mount type=bind,source=~/LocalDirectory/Projects/Web/Apps,target=/usr/share/nignx/html nginx
+  ```
+
+\# Volumes
+-
+
+* Create, `name = my_volume`:
+
+  ```
+  docker volume create my_volume
+  ```
+* List:
+
+  ```
+  docker volume ls
+  ```
+* Inspect:
+
+  ```
+  docker volume inspect my_volume
+  ```
+* Mount in volume into container:
+
+  ```
+  docker run -d --name nginx -p 8080:80 --mount type=volume,source=my_volume,target=/app nginx
+  ```
+
+  Or
+
+  
+  ```
+  docker run -d --name nginx -p 8080:80 -v my_volume:/app nginx
+  ```
+
+* Remove:
+
+  ```
+  docker volume prune
   ```
