@@ -82,6 +82,11 @@
   docker rm nginx -f
   ```
 
+* By `ID` all, force:
+  ```
+  docker rm $(docker ps -a -q) -f
+  ```
+
 \# Container **Access**
 -
 
