@@ -20,3 +20,21 @@
   ```
   docker network inspect bridge
   ```
+
+\# Bridge
+-
+
+* Create:
+  ```
+  docker network create --driver bridge namemynetwork
+  ```
+
+* Insert container on network:
+  ```
+  docker run -dit --name nginx --network namemynetwork bash
+  ```
+
+* Connect container on network:
+  ```
+  docker network connect namemynetwork nginx
+  ```
