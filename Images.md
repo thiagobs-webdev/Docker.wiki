@@ -78,11 +78,21 @@
     docker run -rm thiagobs-webdev/nginx echo "New Hello"
     ```
    
-* Command to execute in image process fixedly - `CMD`:
+* Command to execute in image process fixedly - `ENTRYPOINT`:
   ```
   FROM ubuntu:latest
 
   ENTRYPOINT ["echo", "Hello "]
 
   CMD ["World"]
+  ```
+
+* Publishing the image on DockerHub:
+  ```
+  docker push thiagobs-webdev/nginx
+  ```
+
+* Download the image from DockerHub:
+  ```
+  docker pull thiagobs-webdev/nginx
   ```
