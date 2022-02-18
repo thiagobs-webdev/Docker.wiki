@@ -38,3 +38,8 @@
   ```
   docker network connect namemynetwork nginx
   ```
+
+* Inspect the network created:
+  ```
+  docker network inspect namemynetwork
+  ```
