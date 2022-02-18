@@ -34,6 +34,12 @@
   docker run -it nginx bash
   ```
 
+  Or, when the container is up
+
+  ```
+  docker attach nginx
+  ```
+
 * Start Existing Container by name or ID:
   ```
   docker start ID
