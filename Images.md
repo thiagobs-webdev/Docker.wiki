@@ -65,9 +65,24 @@
   COPY html/ /usr/share/nginx/html
   ```
 
-* Command to execute in image process- `CMD`:
+* Command to execute in image process - `CMD`:
   ```
   FROM ubuntu:latest
 
   CMD ["echo", "Hello World"]
+  ```
+  
+  ** `CMD` _can be replaced by the parameter passed in bash._
+
+    ```
+    docker run -rm thiagobs-webdev/nginx echo "New Hello"
+    ```
+   
+* Command to execute in image process fixedly - `CMD`:
+  ```
+  FROM ubuntu:latest
+
+  ENTRYPOINT ["echo", "Hello "]
+
+  CMD ["World"]
   ```
