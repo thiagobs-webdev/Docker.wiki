@@ -75,6 +75,12 @@
   docker exec -it nginx bash
   ```
 
+* Logs:
+  ```
+  docker logs nginx
+  ```
+
+
 \# Container **Remove**
 -
 
