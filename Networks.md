@@ -43,3 +43,25 @@
   ```
   docker network inspect namemynetwork
   ```
+
+\# Host
+-
+
+* Run container:
+  ```
+  docker run --rm -d --name nginx --network host nginx
+  ```
+
+\# Extras
+-
+
+* Accessing resource on host machine:
+  ```
+  docker run --rm -it --name nginx nginx bash
+  ```
+
+  Inside the container, with port 8080 previously making some resource available
+
+  ```
+  curl http://host.docker.internal:8080
+  ```
