@@ -96,3 +96,8 @@
   ```
   docker pull thiagobs-webdev/nginx
   ```
+
+* Run production Dockerfile:
+  ```
+  docker build -t thiagobs-webdev/nginx -f Dockerfile.prod
+  ```
