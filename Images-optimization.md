@@ -1,0 +1,34 @@
+\# Multi stage build
+-
+
+* Production Dockerfile:
+  ```
+   FROM php:7.4-cli AS Builder1
+
+   WORKDIR /var/www
+
+   RUN apt-get update && \
+       apt-get install libzip-dev -y && \
+       docker-php-ext-install zip
+
+   RUN php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" && \
+       php composer-setup.php && \
+       php -r "unlink('composer-setup.php');"
+
+
+   RUN php composer.phar create-project laravel/laravel project
+
+   FROM php:7.4-fpm-alpine
+   WORKDIR /var/www
+   RUN rm -rf /var/www/html 
+   COPY --from=Builder1 /var/www/project .
+   RUN chown -R www-data:www-data /var/www
+   EXPOSE 9000
+   CMD [ "php-fpm" ]
+  
+  ```
+
+* Production Dockerfile:
+  ```
+   docker build -t thiagobs.webdev/laravel:prod . -f Dockerfile.prod
+  ```
