@@ -1,0 +1,33 @@
+\# File `docker-compose.yaml`
+-
+
+* Setup:
+  ```
+  version: '3'
+
+  services: 
+
+  laravel:
+    build: 
+      context: ./laravel
+      dockerfile: Dockerfile.prod
+    image: wesleywillians/laravel:prod
+    container_name: laravel
+    networks: 
+      - laranet
+
+  nginx:
+    build: 
+      context: ./nginx
+      dockerfile: Dockerfile.prod
+    image: wesleywillians/nginx:prod
+    container_name: nginx
+    networks: 
+      - laranet
+    ports: 
+      - "8080:80"
+
+  networks: 
+    laranet:
+       driver: bridge      
+  ```
